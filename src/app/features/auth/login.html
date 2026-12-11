@@ -1,0 +1,43 @@
+<main
+  class="grid min-h-screen content-center gap-8 bg-navy bg-[radial-gradient(circle_at_15%_10%,rgb(21_199_222/0.2),transparent_45%),radial-gradient(circle_at_90%_95%,rgb(214_240_50/0.1),transparent_40%)] px-4 py-8 text-slate-100 md:grid-cols-2 md:items-center md:p-8"
+>
+  <section class="grid justify-items-center gap-2 text-center">
+    <p class="text-4xl font-extrabold tracking-tight md:text-5xl">Hexa<span class="text-cian">Reconoce</span></p>
+    <p class="text-sm font-semibold tracking-[0.3em] uppercase">Reconocer suma</p>
+    <span class="h-[3px] w-40 bg-[linear-gradient(90deg,var(--color-cian)_72%,var(--color-lima)_72%)]" aria-hidden="true"></span>
+  </section>
+
+  <section class="w-full max-w-100 justify-self-center rounded-2xl border border-t-3 border-borde border-t-cian bg-navy-2 p-7">
+    <p class="text-xs font-bold tracking-widest text-cian uppercase">Hexagon</p>
+    <h1 class="my-1 text-2xl font-bold">Ingresar</h1>
+    <p class="text-sm text-menu">Reconoce el buen trabajo de tus compañeros.</p>
+
+    <form [formGroup]="form" (ngSubmit)="ingresar()" novalidate class="mt-5 grid">
+      <label for="correo" class="mb-1.5 text-xs font-bold tracking-widest uppercase">Correo corporativo</label>
+      <input
+        id="correo"
+        type="email"
+        formControlName="correo"
+        placeholder="nombre@hexagon.com"
+        autocomplete="username"
+        class="w-full rounded-2xl border border-borde bg-navy px-3.5 py-2.5 placeholder:text-menu focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cian aria-invalid:border-red-400"
+        [attr.aria-invalid]="form.controls.correo.touched && form.controls.correo.invalid"
+        aria-describedby="error-correo"
+      />
+      <p id="error-correo" class="mt-1 mb-3 min-h-5 text-xs text-red-400">
+        @if (form.controls.correo.touched && form.controls.correo.hasError('required')) {
+          Ingresa tu correo.
+        } @else if (form.controls.correo.touched && form.controls.correo.hasError('email')) {
+          El correo no tiene un formato válido.
+        }
+      </p>
+
+      <button
+        type="submit"
+        class="cursor-pointer rounded-2xl bg-linear-to-r from-[#17b6d1] via-[#22c3d9] to-lima p-3 font-bold text-[#06202a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cian"
+      >
+        Entrar
+      </button>
+    </form>
+  </section>
+</main>

@@ -1,3 +1,22 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* Paleta HexaSafe: navy, cian y lima */
+@theme {
+  --font-sans: Inter, 'Segoe UI', system-ui, sans-serif;
+  --color-navy: #0b1424;
+  --color-navy-2: #111d33;
+  --color-borde: #22324d;
+  --color-cian: #15c7de;
+  --color-cian-texto: #0b6475;
+  --color-cian-suave: #e3f6f9;
+  --color-lima: #d6f032;
+  --color-fondo: #f4f7fb;
+  --color-linea: #e2e7ef;
+  --color-tinta: #1b2536;
+  --color-gris: #5b6779;
+  --color-menu: #9fb2cc;
+}
+
+body {
+  @apply bg-fondo text-tinta font-sans antialiased;
+}

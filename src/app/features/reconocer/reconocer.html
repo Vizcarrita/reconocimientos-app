@@ -1,0 +1,66 @@
+<h1 class="text-2xl font-bold">Reconocer a un compañero</h1>
+<p class="text-gris">Cuéntale al equipo qué hizo y por qué importa.</p>
+
+<form [formGroup]="form" (ngSubmit)="enviar()" novalidate class="mt-5 grid max-w-2xl gap-1 rounded-2xl border border-t-3 border-linea border-t-cian bg-white p-6 shadow-sm">
+  <datalist id="personas">
+    @for (p of servicio.personas(); track p) {
+      <option [value]="p"></option>
+    }
+  </datalist>
+
+  <div class="grid gap-x-4 sm:grid-cols-2">
+    <div>
+      <label for="de" class="mb-1.5 block text-xs font-bold tracking-widest text-gris uppercase">Tu nombre</label>
+      <input id="de" formControlName="de" list="personas" autocomplete="name"
+        class="w-full rounded-xl border border-linea px-3.5 py-2.5 focus-visible:outline-2 focus-visible:outline-cian aria-invalid:border-red-500"
+        [attr.aria-invalid]="form.controls.de.touched && form.controls.de.invalid" aria-describedby="error-de" />
+      <p id="error-de" class="mt-1 mb-2 min-h-5 text-xs text-red-600">
+        @if (form.controls.de.touched && form.controls.de.invalid) { Ingresa tu nombre. }
+      </p>
+    </div>
+    <div>
+      <label for="para" class="mb-1.5 block text-xs font-bold tracking-widest text-gris uppercase">¿A quién reconoces?</label>
+      <input id="para" formControlName="para" list="personas" autocomplete="off"
+        class="w-full rounded-xl border border-linea px-3.5 py-2.5 focus-visible:outline-2 focus-visible:outline-cian aria-invalid:border-red-500"
+        [attr.aria-invalid]="form.controls.para.touched && (form.controls.para.invalid || form.hasError('mismaPersona'))" aria-describedby="error-para" />
+      <p id="error-para" class="mt-1 mb-2 min-h-5 text-xs text-red-600">
+        @if (form.controls.para.touched && form.controls.para.invalid) {
+          Ingresa el nombre de tu compañero.
+        } @else if (form.controls.para.touched && form.hasError('mismaPersona')) {
+          No puedes reconocerte a ti mismo.
+        }
+      </p>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend class="mb-2 text-xs font-bold tracking-widest text-gris uppercase">Valor que destacas</legend>
+    <div class="grid gap-2 sm:grid-cols-2">
+      @for (c of categorias; track c.id) {
+        <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-linea px-3 py-2.5 has-checked:border-cian has-checked:bg-cian-suave has-focus-visible:outline-2 has-focus-visible:outline-cian">
+          <input type="radio" formControlName="categoria" [value]="c.id" class="sr-only" />
+          <span aria-hidden="true">{{ c.emoji }}</span> {{ c.nombre }}
+        </label>
+      }
+    </div>
+    <p class="mt-1 mb-2 min-h-5 text-xs text-red-600">
+      @if (form.controls.categoria.touched && form.controls.categoria.invalid) { Elige un valor. }
+    </p>
+  </fieldset>
+
+  <label for="mensaje" class="mb-1.5 block text-xs font-bold tracking-widest text-gris uppercase">Mensaje</label>
+  <textarea id="mensaje" formControlName="mensaje" rows="4" maxlength="280"
+    placeholder="Ej.: Gracias por detener la tarea cuando detectaste el riesgo en la línea 3."
+    class="w-full rounded-xl border border-linea px-3.5 py-2.5 focus-visible:outline-2 focus-visible:outline-cian aria-invalid:border-red-500"
+    [attr.aria-invalid]="form.controls.mensaje.touched && form.controls.mensaje.invalid" aria-describedby="error-mensaje"></textarea>
+  <p id="error-mensaje" class="mt-1 mb-3 flex min-h-5 justify-between text-xs">
+    <span class="text-red-600">
+      @if (form.controls.mensaje.touched && form.controls.mensaje.invalid) { Escribe al menos 10 caracteres. }
+    </span>
+    <span class="text-gris">{{ form.controls.mensaje.value.length }}/280</span>
+  </p>
+
+  <button type="submit" class="cursor-pointer justify-self-start rounded-xl bg-slate-900 px-5 py-2.5 font-bold text-white hover:bg-cian hover:text-[#06202a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cian">
+    Publicar reconocimiento
+  </button>
+</form>
